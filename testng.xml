@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Praktikum Automation Suite">
+    <test name="Testng">
+        <classes>
+            <class name="id.co.juaracoding.testng.TextUtilTest"/>
+            <class name="id.co.juaracoding.testng.KaryawanTest"/>
+            <class name="id.co.juaracoding.testng.CalculatorTest"/>
+        </classes>
+    </test>
+</suite>
