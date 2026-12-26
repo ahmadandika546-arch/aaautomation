@@ -2,7 +2,6 @@ package id.co.juaracoding.testng;
 
 import id.co.juaracoding.util.TextUtil;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -11,50 +10,40 @@ public class TextUtilTest {
 
     @BeforeClass
     public void setUpClass() {
-        System.out.println("Memulai suite test TextUtilTest...");
+        System.out.println("=== Memulai Pengujian TextUtilTest ===");
     }
 
     @BeforeMethod
     public void setUpMethod() {
-        System.out.println("Menyiapkan skenario test...");
-    }
-
-    @AfterMethod
-    public void tearDownMethod() {
-        System.out.println("Selesai menjalankan skenario test.");
+        System.out.println("-> Menjalankan skenario test...");
     }
 
     @Test
     public void is_palindrome_returns_true_for_racecar() {
-        boolean result = TextUtil.isPalindrome("racecar");
-        Assert.assertTrue(
-                result,
-                "kata 'racecar' seharusnya terdeteksi sebagai palindrome");
+        boolean actualResult = TextUtil.isPalindrome("racecar");
+        Assert.assertTrue(actualResult, "Kata 'racecar' seharusnya terdeteksi sebagai palindrome");
     }
 
+    // TEST GAGAL / NEGATIF: Menguji kata yang bukan palindrome agar mengembalikan
+    // false
     @Test
-    public void is_palindrome_returns_false_for_null() {
-        boolean result = TextUtil.isPalindrome(null);
-        Assert.assertFalse(
-                result,
-                "input null pada isPalindrome seharusnya mengembalikan false");
+    public void is_palindrome_returns_false_for_non_palindrome() {
+        boolean actualResult = TextUtil.isPalindrome("juaracoding");
+        Assert.assertFalse(actualResult, "Kata 'juaracoding' seharusnya BUKAN palindrome");
     }
 
     @Test
     public void count_vowels_returns_correct_count_for_normal_text() {
-        int vowelCount = TextUtil.countVowels("juaracoding");
-        Assert.assertEquals(
-                vowelCount,
-                5,
-                "jumlah vokal pada 'juaracoding' seharusnya 5");
+        int actualCount = TextUtil.countVowels("JuaraCoding");
+        int expectedCount = 5;
+        Assert.assertEquals(actualCount, expectedCount, "Jumlah huruf vokal pada 'JuaraCoding' seharusnya 5");
     }
 
+    // TEST GAGAL / NEGATIF: Menguji input null dan string kosong agar menghasilkan
+    // 0 vokal
     @Test
-    public void count_vowels_returns_zero_for_empty_string() {
-        int vowelCount = TextUtil.countVowels("");
-        Assert.assertEquals(
-                vowelCount,
-                0,
-                "jumlah vokal pada string kosong seharusnya 0");
+    public void count_vowels_returns_zero_for_null_or_empty_text() {
+        Assert.assertEquals(TextUtil.countVowels(null), 0, "Input null seharusnya menghasilkan 0 vokal");
+        Assert.assertEquals(TextUtil.countVowels(""), 0, "String kosong seharusnya menghasilkan 0 vokal");
     }
 }

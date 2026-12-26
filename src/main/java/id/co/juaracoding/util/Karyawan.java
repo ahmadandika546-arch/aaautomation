@@ -1,9 +1,7 @@
 package id.co.juaracoding.util;
 
-import java.util.logging.Logger;
-
 public class Karyawan {
-    private static final Logger LOGGER = Logger.getLogger(Karyawan.class.getName());
+
     private String nama;
     private int umur;
     private String jabatan;
@@ -15,32 +13,28 @@ public class Karyawan {
         this.jabatan = jabatan;
     }
 
-    void printData() {
-        displayInfo();
-    }
-
-    public void getNama(String nama) {
-        this.nama = nama;
-    }
-
-    public String setNama() {
+    public String getNama() {
         return nama;
     }
 
-    public void getUmur(int umur) {
-        this.umur = umur;
+    public void setNama(String nama) {
+        this.nama = nama;
     }
 
-    public int setUmur() {
+    public int getUmur() {
         return umur;
     }
 
-    public void getJabatan(String jabatan) {
-        this.jabatan = jabatan;
+    public void setUmur(int umur) {
+        this.umur = umur;
     }
 
-    public String setJabatan() {
+    public String getJabatan() {
         return jabatan;
+    }
+
+    public void setJabatan(String jabatan) {
+        this.jabatan = jabatan;
     }
 
     public double getSalary() {
@@ -49,16 +43,9 @@ public class Karyawan {
 
     public void setSalary(double salary) {
         if (salary < 0) {
-            throw new IllegalArgumentException("Salary cannot be negative");
+            throw new IllegalArgumentException("Gaji tidak boleh negatif");
         }
         this.salary = salary;
-    }
-
-    public void displayInfo() {
-        LOGGER.info("Nama: " + nama);
-        LOGGER.info("Umur: " + umur);
-        LOGGER.info("Jabatan: " + jabatan);
-        LOGGER.info("Salary: " + salary);
     }
 
     public double calculateAnnualSalary() {
@@ -66,7 +53,6 @@ public class Karyawan {
     }
 
     public double calculateTax() {
-        return salary * 0.1; // 10% tax
+        return salary * 0.10;
     }
-
 }
